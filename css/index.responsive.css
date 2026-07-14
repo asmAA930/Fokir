@@ -1,0 +1,413 @@
+/*! ______________________________________________350 ____________________________________________________________________________________________**/
+
+@media (max-width: 1300px) {
+
+    /* ______________________________________________ global ______________________________________________ */
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding-block: 40px;
+    }
+
+    .title {
+        margin: 0px auto 0px;
+
+    }
+
+    .title h2 {
+        font-size: 30px;
+        font-weight: 600;
+    }
+
+    /* ______________________________________________Navbar ______________________________________________ */
+
+    nav .container .logo {
+        width: 20%;
+    }
+
+    nav .container .links .burger_menu {
+        /* display: block;   >>  overwritten by (display: flex;)*/
+        background-color: transparent;
+        width: 50px;
+        height: 40px;
+        border: 1px solid var(--main-color);
+        border-radius: 5px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+
+        cursor: pointer;
+    }
+
+    nav .container .links .burger_menu span {
+        /* display: block; */
+        width: 25px;
+        height: 2px;
+        background-color: var(--main-color);
+    }
+
+    /* <span> is inline by default. But :
+        since its parent is display: flex, it becomes a Flex Item.
+
+        A Flex Item:
+        >> can have width and height.
+        >> does not start a new line like block element.
+        >> is positioned and sized according to the Flexbox layout rules.
+        
+           Although DevTools may show (display: block)
+           in the Computed tab, the element is still a Flex Item,
+           not a normal block element.
+        
+        The items are stacked vertically because
+        the parent uses (flex-direction: column;).
+     */
+
+
+    /* <ul> moves relative to the <nav>, which is position: fixed */
+    nav .container .links ul {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translate(-50%, 100%);
+
+        flex-direction: column;
+        align-items: center;
+        row-gap: 20px;
+
+        background-color: var(--second-color);
+        border-radius: 10px;
+        width: 80%;
+        height: 0;
+        overflow: hidden;
+
+        transition-duration: 1s;
+    }
+
+    nav .container .links .burger_menu:focus+ul {
+
+        /*height: auto; cannot be animated (transition-duration: 1s; not work) 
+        because CSS can't calculate intermediate values between 0 and auto. 
+        fixed height not recommended ,its solution in JS */
+        height: 250px;
+        padding-block: 15px;
+    }
+
+    /* ______________________________________________ AboutUS ______________________________________________*/
+
+    #About .container [class^="part"] {
+        width: 100%;
+    }
+
+    #About .container {
+        flex-wrap: wrap;
+    }
+
+    #About .container .part1 {
+        margin-bottom: 50px;
+    }
+
+    #About .container .part1 .frame {
+        width: 280px;
+        /* for screens of width 300px*/
+    }
+
+    #About .container .part2 .info div {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+    }
+
+    #About .container .part2 .buttons button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    /* ______________________________________________ Services ______________________________________________ */
+
+    /* 
+    #Services .container .content .card {
+        width: 100%;
+        margin: 30px 10px 0;
+    } */
+
+    #Services .container .content .card {
+        /*300 because (.item )has margin left & right 10px >> total margin 20px*/
+        width: 300px;
+        margin: 30px auto 0;
+    }
+
+    /* ______________________________________________ Portfolio ______________________________________________ */
+
+    /* 
+    #Portfolio .container .content .card {
+        width: 100%;
+        margin: 30px 10px 0;
+    }*/
+
+    #Portfolio .container .content .card {
+        /*300 because (.item )has margin left & right 10px >> total margin 20px*/
+        width: 300px;
+        margin: 30px auto 0;
+    }
+
+    #Portfolio .container .content .card .item {
+        margin-block: 0;
+    }
+
+    /* ______________________________________________ Blog __________________________________________________ */
+
+    #Blog .container .content .card {
+        width: 100%;
+    }
+
+    #Blog .container .content .card .item {
+        width: 280px;
+        margin-top: 30px;
+    }
+
+    /* _______________________________________________________ ContactUs __________________________________________ */
+
+    #ContactUs .container .content form {
+        width: 280px;
+        margin: 30px auto 0px;
+    }
+
+    #ContactUs .container .content form .box:nth-of-type(1),
+    #ContactUs .container .content form .box:nth-of-type(2),
+    #ContactUs .container .content form button {
+        width: 100%;
+    }
+
+    #ContactUs .container .content form .box:nth-of-type(1) .item {
+        margin-right: 0;
+    }
+
+    /* _______________________________________________________ Footer ____________________________________________ */
+
+    footer p {
+        font-size: 12px;
+    }
+}
+
+/*! ______________________________________________ 450 ____________________________________________________________________________________________ **/
+
+@media (min-width: 371px) and (max-width: 1300px) {
+
+    /* ______________________________________________Navbar ______________________________________________*/
+    nav .container .logo {
+        width: 15%;
+    }
+
+    /* ______________________________________________AboutUS ______________________________________________*/
+    #About .container .part2 .info div {
+        margin-top: 20px;
+
+        display: flex;
+        align-items: baseline;
+        column-gap: 5px;
+        flex-basis: 50%;
+    }
+
+    #About .container .part2 .info div h4,
+    #About .container .part2 .info div p {
+        font-size: 14px;
+    }
+
+    #About .container .part2 .buttons button {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+
+
+    /* _______________________________________________________ ContactUs __________________________________________ */
+
+    #ContactUs .container .content form {
+        width: 300px;
+    }
+
+    /* _______________________________________________________ Footer ______________________________________________ *
+
+    #Services .container .content .card {
+        /*300 because (.item )has margin left & right 10px >> total margin 20px *
+        width: 300px;
+        margin-inline: auto;
+
+    }
+
+    /* ______________________________________________ Portfolio ______________________________________________ *
+
+    #Portfolio .container .content .card {
+        /*300 because (.item )has margin left & right 10px >> total margin 20px *
+        width: 300px;
+        margin-inline: auto;
+    }
+
+    /* _______________________________________________________ Start_Footer ____________________________________________ */
+
+    footer p {
+        font-size: initial;
+    }
+
+
+
+}
+
+/*! ______________________________________________ 650 ____________________________________________________________________________________________**/
+
+@media (min-width: 577px) and (max-width: 1300px) {
+
+    /* ______________________________________________ global ______________________________________________ */
+
+    .title h2 {
+        font-size: 40px;
+    }
+
+    /* ______________________________________________Navbar ______________________________________________*/
+    nav .container .logo {
+        width: 10%;
+    }
+
+    /* ______________________________________________ Services ______________________________________________ */
+
+    #Services .container .content .card {
+        width: 50%;
+    }
+
+    #Services .container .content .card .item {
+        width: initial;
+        /* Reset the width to its default,
+       so the item is no longer forced to a fixed width. */
+
+        margin-inline: 6px;
+    }
+
+    /* ______________________________________________ Portfolio ______________________________________________ */
+
+    #Portfolio .container .content .card {
+        width: 50%;
+    }
+
+    #Portfolio .container .content .card .item {
+        margin-inline: 6px;
+    }
+
+    /* ______________________________________________ Blog __________________________________________________ */
+
+    #Blog .container .content .card {
+        width: 50%;
+    }
+
+}
+
+/*! ______________________________________________ 850 ____________________________________________________________________________________________ **/
+
+@media (min-width: 769px) and (max-width: 1300px) {
+
+    /* ______________________________________________ Navbar ______________________________________________*/
+    nav .container .logo {
+        width: 6%;
+    }
+
+    /* ______________________________________________ AboutUS ______________________________________________*/
+    #About .container [class^="part"] {
+        width: 50%;
+    }
+
+    #About .container .part2 .intro p {
+        font-size: 14px;
+
+    }
+
+    #About .container .part2 .info div h4,
+    #About .container .part2 .info div p {
+        font-size: 10px;
+    }
+
+    /* ______________________________________________ Services ______________________________________________ */
+
+
+    #Services .container .content .card {
+        width: 300px;
+        margin-inline: auto;
+    }
+
+
+    /* ______________________________________________ Portfolio ______________________________________________ */
+
+    #Portfolio .container .content .card {
+        width: 300px;
+        margin-inline: auto;
+    }
+
+    /* _______________________________________________________ ContactUs __________________________________________ */
+
+    #ContactUs .container .content form {
+        width: 70%;
+        margin: 30px auto 0px;
+    }
+
+    #ContactUs .container .content form .box:nth-of-type(1),
+    #ContactUs .container .content form .box:nth-of-type(2) {
+        width: 50%;
+    }
+
+    #ContactUs .container .content form .box:nth-of-type(1) .item {
+        margin-right: 10px;
+    }
+
+}
+
+/*! ______________________________________________ 1050 ______________________________________________ **/
+
+@media (min-width: 992px) and (max-width: 1300px) {
+
+    /* ______________________________________________AboutUS ______________________________________________*/
+    #About .container .part2 .intro p {
+        font-size: 15px;
+
+    }
+
+    #About .container .part2 .info div h4,
+    #About .container .part2 .info div p {
+        font-size: 15px;
+    }
+
+    /* ______________________________________________ Services ______________________________________________ */
+
+    #Services .container .content .card {
+        width: 25%;
+
+    }
+
+    #Services .container .content .card .item {
+        padding: 15px 10px;
+        margin-inline: 10px;
+    }
+
+    /* ______________________________________________ Portfolio ______________________________________________ */
+
+
+    #Portfolio .container .content .card {
+        width: 33.33%;
+    }
+
+    #Portfolio .container .content .card .item {
+        margin-inline: 10px;
+    }
+
+    /* _________________________________________________ Blog __________________________________________________ */
+
+    #Blog .container .content .card {
+        width: 33.33%;
+    }
+
+    /* _____________________________________________________ ContactUs __________________________________________ */
+
+    #ContactUs .container .content form {
+        width: 60%;
+    }
+
+}

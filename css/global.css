@@ -1,0 +1,78 @@
+/*global variables */
+:root {
+    --main-color: rgb(255, 48, 91);
+    --second-color: #333333;
+    --background-color: #151515;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Exo 2", sans-serif;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+section {
+    padding-block: 50px;
+    background-color: var(--background-color);
+
+}
+
+/* .container:not( nav .container){ 
+    padding-block: 60px;
+} */
+
+
+
+.title {
+    width: fit-content;
+    margin:0 auto 50px;
+
+    border-bottom: 1px solid transparent;
+    /* for margin collapse between (.title) , (.lines)  from bottom*/
+}
+
+.title h2 {
+    color: #fff;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+
+.title .lines {
+    margin-block: 20px 0;
+}
+
+.title .lines hr {
+    margin: 5px auto;
+    width: 45%;
+
+    border: none;
+    border-top: 1px solid var(--main-color);
+}
+
+.title .lines hr:nth-of-type(2) {
+    width: 90%;
+}

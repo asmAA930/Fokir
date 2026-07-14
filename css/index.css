@@ -1,0 +1,817 @@
+/* _______________________________________________________ Start_Navbar _______________________________________________________ */
+
+nav {
+    background-color: var(--second-color);
+    padding-block: 10px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    /*  using(z-index =100) to be a higher layer because (header & ::before)  have position  
+    and according to order of html (nav) is first child  so it appears behind (header, ::before)*/
+    z-index: 1000;
+
+    /* because using (position: fixed;) makes (nav)  fit-content*/
+    width: 100%;
+}
+
+nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .container .logo {
+    width: 5%;
+}
+
+nav .container .logo img {
+    width: 100%;
+    display: block;
+}
+
+nav .container .links .burger_menu {
+    display: none;
+}
+
+nav .container .links ul {
+    display: flex;
+    column-gap: 20px;
+
+    list-style: none;
+    /* inherited  to li*/
+}
+
+/* nav .container .links ul li {
+    list-style: none;  
+} */
+
+nav .container .links ul li a {
+    color: #fff;
+    text-decoration: none;
+
+    letter-spacing: 1.5px;
+    font-size: 15px;
+
+    transition-duration: 0.5s;
+
+    position: relative;
+}
+
+nav .container .links ul li.active a,
+nav .container .links ul li:hover a {
+    color: var(--main-color);
+}
+
+/*  the line under links  */
+nav .container .links ul li a::after {
+    /* in this case (::after) can on (a) or (li) but not recommended for (li) 
+    because can have padding & width of (line) will larger than width of (a) >> that not perfect*/
+
+    content: "";
+    display: block;
+    width: 0;
+    height: 2px;
+    background-color: var(--main-color);
+
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    transition-duration: 0.5s;
+}
+
+/* Reason of line grow from right & left is : 
+
+left: 50%; -------->  starting point of the line (left edge of the line) at the center of <a> .
+transform: translateX(-50%); -------->  Moves the line left by half of its own width to keep the line perfectly centered
+
+As the width increases, the center remains fixed,
+so the line expands equally to the left and right.
+
+   - Right side: expands naturally as width increases.
+   - Left side: expands because of translateX(-50%).
+*/
+
+nav .container .links ul li.active a::after,
+nav .container .links ul li:hover a::after {
+    width: 100%;
+}
+
+/* _______________________________________________________ End_Navbar _______________________________________________________ */
+
+
+/* _______________________________________________________ Start_Header _____________________________________________________ */
+header {
+    height: 100vh;
+
+    background-image: url("../images/slider-01-cd8154e4.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+}
+
+/* Layout on background */
+header::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.662);
+
+    position: absolute;
+}
+
+/* _____________________________________________ */
+
+/*If (::after) is used instead: 
+
+   <header>
+       <div class="content"></div>
+       ::after
+   </header>
+
+   (::after) is painted last,
+   so it appears on a higher layer than .content.
+
+   but if (::after) has z-index: 1  , (.content) has z-index: 2    >>> It's ok
+*/
+
+/* If we remove position: absolute from  (::before)
+   and make (.content) position: absolute instead of relative,
+
+   (.content) will be on a higher layer,
+   but it won't stay in its original place.
+
+  (::before) will take (.content)'s place
+   and cover the entire header.         
+_____________________________________________
+
+This is not the best approach.
+   Because if there are other elements next to (.content),
+   they will take its place because (.content) is removed from the normal flow. 
+*/
+
+/*If (.content) doesn't have position, (::before) have position
+   (::before)  appears on a higher layer and cover the (.content).
+
+   ,but I want (::before) behind the (.content)
+   so i give (.content) position: relative 
+
+   Since (::before) behaves as the FIRST child in the HTML:
+
+   <header>
+       ::before
+       <div class="content"></div>
+   </header>
+
+   The browser paints (.content) after (::before),
+   so .content is on a higher layer than (::before).
+  _____________________________________________
+
+   Give .content position: relative
+   >>  moves .content on a layer above
+   >>  relative >> Keeps the element in its original place & i don`t need move it
+*/
+
+/* position: absolute >> on  header::before
+
+   Without position: absolute,
+   (::before) becomes a flex item.
+
+   Since <header> is a flex container,
+   (::before), (.content), and <a>
+   would be arranged next to each other.
+*/
+
+/* _____________________________________________ */
+
+header .content {
+    text-align: center;
+    color: #fff;
+
+    position: relative;
+}
+
+header .content h4 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    font-weight: 500;
+}
+
+header .content h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 600;
+    margin: 10px 0;
+    color: var(--main-color);
+}
+
+header .content p {
+    font-size: 20px;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+}
+
+header .content p::after {
+    content: "Designer |";
+
+    animation-name: typewriter_effect;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+header a.shape {
+    width: 30px;
+    height: 60px;
+    border: 2px solid var(--main-color);
+    border-radius: 15px;
+
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    overflow: hidden;
+}
+
+/* <a> is inline by default.
+
+But since its parent is display: flex,
+it becomes a Flex Item.
+
+A Flex Item behaves similarly to inline-block:
+>> width & height work.
+>> It doesn't start a new line.
+but it is not an inline-block.
+Although DevTools  show display: block in the Computed tab,
+*/
+
+header a.shape::after {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--main-color);
+
+    position: absolute;
+    top: -25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    animation-name: drop;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* _______________________________________________________ End_Header ________________________________________________________ */
+
+
+/* _______________________________________________________ Start_About _______________________________________________________ */
+/* #About {
+    background-color: var(--background-color);
+}  on global*/
+
+#About .container {
+    display: flex;
+    align-items: start;
+}
+
+#About .container [class^="part"] {
+    width: 50%;
+}
+
+/* ___________________________________________ Start_Part_1 ______________________________ */
+
+#About .container .part1 {
+
+    /* to center (.frame) relative to main-axis (row)*/
+    display: flex;
+    justify-content: center;
+}
+
+
+#About .container .part1 .frame {
+    border: 4px solid var(--main-color);
+    border-radius: 10px;
+
+    width: 370px;
+}
+
+#About .container .part1 .frame .image {
+    position: relative;
+    top: 15px;
+    left: 15px;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#About .container .part1 .frame .image img {
+    display: block;
+    width: 100%;
+}
+
+#About .container .part1 .frame .image .layout {
+    background-color: rgb(21, 21, 21, 0.7);
+    border-radius: 10px;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* to center ul*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition-duration: 1s;
+}
+
+#About .container .part1 .frame .image:hover .layout {
+    top: 0;
+}
+
+#About .container .part1 .frame .image .layout ul {
+    /* to place the items(li) next to each other */
+    display: flex;
+    column-gap: 20px;
+}
+
+#About .container .part1 .frame .image .layout ul li {
+    list-style: none;
+    background-color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    /* to center each icon in each li */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(-25px);
+    opacity: 0;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li {
+    transform: translateY(0);
+    opacity: 1;
+    transition-duration: 1s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(1) {
+    transition-delay: 1s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(2) {
+    transition-delay: 1.2s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(3) {
+    transition-delay: 1.4s;
+}
+
+#About .container .part1 .frame .image:hover .layout ul li:nth-of-type(4) {
+    transition-delay: 1.6s;
+}
+
+
+#About .container .part1 .frame .image .layout ul li:nth-of-type(1) a {
+    color: #1877F2;
+}
+
+#About .container .part1 .frame .image .layout ul li:nth-of-type(2) a {
+    color: #E4405F;
+}
+
+#About .container .part1 .frame .image .layout ul li:nth-of-type(3) a {
+    color: #1DA1F2;
+}
+
+#About .container .part1 .frame .image .layout ul li:nth-of-type(4) a {
+    color: #1B1F23;
+}
+
+/* ___________________________________________ End_Part_1 ________________________________ */
+
+
+/* ___________________________________________ Start_Part_2 ______________________________ */
+
+#About .container .part2 {
+    color: #fff;
+}
+
+#About .container .part2 .intro h2 {
+    border-left: 4px solid var(--main-color);
+    padding-left: 10px;
+    text-transform: uppercase;
+    font-size: 30px;
+    font-weight: 600;
+
+}
+
+#About .container .part2 .intro p {
+    padding-block: 20px;
+    line-height: 25px;
+    color: #C1C1C1;
+    border-bottom: 1px dashed #fff;
+}
+
+
+#About .container .part2 .info {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#About .container .part2 .info div {
+    margin-top: 20px;
+
+    display: flex;
+    align-items: baseline;
+    flex-basis: 50%;
+    column-gap: 5px;
+}
+
+#About .container .part2 .info div h4 {
+    text-transform: capitalize;
+}
+
+#About .container .part2 .info div p {
+    color: #C1C1C1;
+    /* font-size: 16px; */
+}
+
+
+#About .container .part2 .buttons button {
+    margin-top: 25px;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    padding: 15px 20px;
+    background-color: transparent;
+    color: var(--main-color);
+    cursor: pointer;
+
+    transition-duration: 0.5s;
+}
+
+#About .container .part2 .buttons button:first-child {
+    margin-right: 10px;
+}
+
+
+#About .container .part2 .buttons button:hover {
+    background-color: var(--main-color);
+}
+
+#About .container .part2 .buttons button a {
+    color: var(--main-color);
+    text-decoration: none;
+
+    transition-duration: 0.5s;
+}
+
+#About .container .part2 .buttons button:hover a {
+    color: #fff;
+}
+
+/* ___________________________________________ End_Part_2 ________________________________ */
+
+/* _______________________________________________________ End_About _______________________________________________________ */
+
+
+/* _______________________________________________________ Start_Services __________________________________________________ */
+/* #Services{
+    background-color: green;
+}  
+on global */
+
+#Services .container .content {
+    color: #fff;
+
+    display: flex;
+    /*for responsive*/
+    flex-wrap: wrap;
+}
+
+#Services .container .content .card {
+    width: 25%;
+}
+
+#Services .container .content .card .item {
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-inline: 10px;
+    text-align: center;
+
+    /* Initial transform value.
+   Starts from translateY(0), then animates to translateY(-15px) on hover.
+   Older browsers sometimes needed this initial value for transition to work correctly.
+   Modern browsers can animate from the default value (transform: none),
+   so this line is usually optional. */
+    transform: translateY(0px);
+
+    transition-duration: 0.5s;
+}
+
+
+#Services .container .content .card .item:hover {
+
+    /* offset-x  offset-y  blur spread color */
+    box-shadow:
+        0px 0px 30px 5px rgba(255, 48, 91, 0.12),
+
+        0px 5px rgba(255, 48, 91, 0.4),
+        0px 10px rgba(255, 48, 91, 0.3),
+        0px 15px rgba(255, 48, 91, 0.2),
+        0px 20px rgba(255, 48, 91, 0.1),
+        0px 25px rgba(255, 48, 91, 0.05);
+
+    transform: translateY(-15px);
+}
+
+#Services .container .content .card .item i {
+    font-size: 30px;
+    color: var(--main-color);
+}
+
+#Services .container .content .card .item h2 {
+    padding-block: 10px;
+    font-size: 16px;
+}
+
+#Services .container .content .card .item p {
+    color: #C1C1C1;
+}
+
+/* _______________________________________________________ End_Services _____________________________________________ */
+
+
+/* _______________________________________________________ Start_Portfolio __________________________________________ */
+
+#Portfolio .container .content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#Portfolio .container .content .card {
+    width: 33.33%;
+}
+
+#Portfolio .container .content .card .item {
+    margin: 10px;
+
+    border-radius: 4%;
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+
+#Portfolio .container .content .card .item img {
+    display: block;
+    width: 100%;
+}
+
+#Portfolio .container .content .card .item .layout {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+#Portfolio .container .content .card .item .layout::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 48, 91, 0.5);
+
+    scale: 0;
+    border-radius: 100%;
+
+    transition-duration: 1s;
+}
+
+#Portfolio .container .content .card .item:hover .layout::before {
+    scale: 1;
+    border-radius: 4%;
+}
+
+#Portfolio .container .content .card .item .layout h3 {
+    background-color: var(--main-color);
+    color: #fff;
+
+    position: absolute;
+    top: 30px;
+    left: 100%;
+
+
+    width: 100%;
+    padding: 10px;
+}
+
+#Portfolio .container .content .card .item:hover .layout h3 {
+    transition-duration: 1s;
+    transition-delay: 1s;
+
+    left: 0;
+}
+
+#Portfolio .container .content .card .item .layout a {
+    background-color: #fff;
+    color: var(--main-color);
+
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 10px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+#Portfolio .container .content .card .item:hover .layout a {
+    transition-duration: 1s;
+    transition-delay: 1.5s;
+    bottom: 30px;
+}
+
+/* _______________________________________________________ End_Portfolio ____________________________________________ */
+
+
+/* _______________________________________________________ Start_Blog _______________________________________________ */
+
+#Blog .container .content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#Blog .container .content .card {
+    width: 33.33%;
+}
+
+#Blog .container .content .card .item {
+    width: 300px;
+    margin: auto;
+    border: 2px solid var(--main-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#Blog .container .content .card .item .post-head img,
+#Blog .container .content .card .item .post-head iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+}
+
+#Blog .container .content .card .item .post-body {
+    color: #fff;
+    padding: 20px;
+}
+
+#Blog .container .content .card .item .post-body h4 {
+    font-size: 13px;
+}
+
+#Blog .container .content .card .item .post-body h3 {
+    padding-block: 15px;
+    font-size: 18px;
+}
+
+#Blog .container .content .card .item .post-body p {
+    color: #C1C1C1;
+    line-height: 25px;
+}
+
+#Blog .container .content .card .item .post-body a {
+    display: block;
+    width: fit-content;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    background-color: transparent;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 13px;
+
+    transition-duration: 0.5s;
+}
+
+#Blog .container .content .card .item .post-body a:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+#Blog .container .content .card .item .post-body a i {
+    transition-duration: 0.5s;
+}
+
+#Blog .container .content .card .item .post-body a:hover i {
+    margin-left: 5px;
+}
+
+/* _______________________________________________________ End_Blog _________________________________________________ */
+
+
+
+/* _______________________________________________________ Start_ContactUs __________________________________________ */
+
+#ContactUs .container .content form {
+    width: 60%;
+    margin: auto;
+
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#ContactUs .container .content form .box {
+    width: 100%;
+}
+
+
+#ContactUs .container .content form .box:nth-of-type(1),
+#ContactUs .container .content form .box:nth-of-type(2) {
+    width: 50%;
+}
+
+#ContactUs .container .content form .box:nth-of-type(1) .item {
+    margin-right: 10px;
+}
+
+#ContactUs .container .content form .box .item input,
+#ContactUs .container .content form .box .item textarea {
+    width: 100%;
+
+    border: 1px solid var(--main-color);
+    outline: none;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: transparent;
+    color: #fff;
+}
+
+#ContactUs .container .content form .box .item input::placeholder,
+#ContactUs .container .content form .box .item textarea::placeholder {
+    color: #fff;
+}
+
+
+#ContactUs .container .content form .box .item textarea {
+    padding-bottom: 130px;
+    resize: none;
+}
+
+#ContactUs .container .content form button {
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    padding: 10px 15px;
+    background-color: transparent;
+    color: var(--main-color);
+    transition-duration: 0.5s;
+    cursor: pointer;
+}
+
+#ContactUs .container .content form button:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+/* _______________________________________________________ End_ContactUs ____________________________________________ */
+
+
+/* _______________________________________________________ Start_Footer ____________________________________________ */
+
+footer {
+    text-align: center;
+    background-color: var(--second-color);
+    color: #fff;
+    padding-block: 10px;
+}
+
+/* _______________________________________________________ End_Footer ______________________________________________ */
