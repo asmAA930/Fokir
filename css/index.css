@@ -130,70 +130,6 @@ header::before {
     position: absolute;
 }
 
-/* _____________________________________________ */
-
-/*If (::after) is used instead: 
-
-   <header>
-       <div class="content"></div>
-       ::after
-   </header>
-
-   (::after) is painted last,
-   so it appears on a higher layer than .content.
-
-   but if (::after) has z-index: 1  , (.content) has z-index: 2    >>> It's ok
-*/
-
-/* If we remove position: absolute from  (::before)
-   and make (.content) position: absolute instead of relative,
-
-   (.content) will be on a higher layer,
-   but it won't stay in its original place.
-
-  (::before) will take (.content)'s place
-   and cover the entire header.         
-_____________________________________________
-
-This is not the best approach.
-   Because if there are other elements next to (.content),
-   they will take its place because (.content) is removed from the normal flow. 
-*/
-
-/*If (.content) doesn't have position, (::before) have position
-   (::before)  appears on a higher layer and cover the (.content).
-
-   ,but I want (::before) behind the (.content)
-   so i give (.content) position: relative 
-
-   Since (::before) behaves as the FIRST child in the HTML:
-
-   <header>
-       ::before
-       <div class="content"></div>
-   </header>
-
-   The browser paints (.content) after (::before),
-   so .content is on a higher layer than (::before).
-  _____________________________________________
-
-   Give .content position: relative
-   >>  moves .content on a layer above
-   >>  relative >> Keeps the element in its original place & i don`t need move it
-*/
-
-/* position: absolute >> on  header::before
-
-   Without position: absolute,
-   (::before) becomes a flex item.
-
-   Since <header> is a flex container,
-   (::before), (.content), and <a>
-   would be arranged next to each other.
-*/
-
-/* _____________________________________________ */
-
 header .content {
     text-align: center;
     color: #fff;
@@ -352,16 +288,7 @@ header a.shape::after {
 
 #About .container .part1 .frame .image .layout ul li {
     list-style: none;
-    background-color: #fff;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-
-    /* to center each icon in each li */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    
     transform: translateY(-25px);
     opacity: 0;
 }
@@ -388,6 +315,21 @@ header a.shape::after {
     transition-delay: 1.6s;
 }
 
+#About .container .part1 .frame .image .layout ul li a {
+    text-decoration: none;
+
+    background-color: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    /* the reason of <a> accept width & height >>> is has display: flex; */
+}
 
 #About .container .part1 .frame .image .layout ul li:nth-of-type(1) a {
     color: #1877F2;
@@ -597,7 +539,7 @@ on global */
 
     text-align: center;
 
-    overflow: hidden;
+    /* overflow: hidden; */
 }
 
 #Portfolio .container .content .card .item .layout::before {
@@ -643,10 +585,17 @@ on global */
     color: var(--main-color);
 
     position: absolute;
-    bottom: -40px;
+    bottom: 30px;
     left: 50%;
-    transform: translateX(-50%);
+    
+    transform: translate(-50%, 70px);
+    /* Use translateY() instead of changing bottom
+   to avoid element jitter during the animation. */
 
+    /* Final position: bottom: 30px.
+   Initial state: move 70px below it using translateY().
+   Hover: translateY(0) returns the element to its final position. */
+    
     padding: 10px 15px;
     border-radius: 10px;
     text-decoration: none;
@@ -656,7 +605,7 @@ on global */
 #Portfolio .container .content .card .item:hover .layout a {
     transition-duration: 1s;
     transition-delay: 1.5s;
-    bottom: 30px;
+    transform: translate(-50%, 0);
 }
 
 /* _______________________________________________________ End_Portfolio ____________________________________________ */
@@ -674,7 +623,7 @@ on global */
 }
 
 #Blog .container .content .card .item {
-    width: 300px;
+    max-width: 300px;
     margin: auto;
     border: 2px solid var(--main-color);
     border-radius: 10px;
