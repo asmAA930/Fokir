@@ -157,6 +157,19 @@
         margin-block: 0;
     }
 
+    #Portfolio .container .content .card .item .layout h3 {
+        font-size: 14px;
+    }
+
+    #Portfolio .container .content .card .item .layout a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #Portfolio .container .content .card .item:hover .layout a {
+        bottom: 20px;
+    }
+
     /* ______________________________________________ Blog __________________________________________________ */
 
     #Blog .container .content .card {
@@ -164,7 +177,7 @@
     }
 
     #Blog .container .content .card .item {
-        width: 280px;
+        max-width: 280px;
         margin-top: 30px;
     }
 
@@ -202,25 +215,21 @@
     }
 
     /* ______________________________________________ AboutUS ______________________________________________*/
-    #About .container .part2 .info div {
-        margin-top: 20px;
-
-        display: flex;
-        align-items: baseline;
-        column-gap: 5px;
-        flex-basis: 50%;
+     #About .container .part2 .info div {
+         width: 50%;
     }
-
+    
     #About .container .part2 .info div h4,
     #About .container .part2 .info div p {
-        font-size: 14px;
+        font-size: 13px;
+        white-space: nowrap;
+        line-height: 20px;
     }
 
     #About .container .part2 .buttons button {
         padding: 10px 15px;
         font-size: 15px;
     }
-
 
     /* _______________________________________________________ ContactUs __________________________________________ */
 
@@ -251,6 +260,18 @@
         width: 10%;
     }
 
+    /* ______________________________________________AboutUS ______________________________________________*/
+
+    #About .container .part2 .info div h4,
+    #About .container .part2 .info div p {
+        font-size: 16px;
+    }
+
+    #About .container .part2 .buttons button {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+    
     /* ______________________________________________ Services ______________________________________________ */
 
     #Services .container .content .card {
@@ -278,7 +299,7 @@
     /* ______________________________________________ Blog __________________________________________________ */
 
     #Blog .container .content .card {
-        width: 50%;
+        max-width: 50%;
     }
 
 }
@@ -299,22 +320,19 @@
 
     #About .container .part2 .intro p {
         font-size: 14px;
-
     }
 
     #About .container .part2 .info div h4,
     #About .container .part2 .info div p {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     /* ______________________________________________ Services ______________________________________________ */
-
 
     #Services .container .content .card {
         width: 300px;
         margin-inline: auto;
     }
-
 
     /* ______________________________________________ Portfolio ______________________________________________ */
 
@@ -379,10 +397,23 @@
         margin-inline: 10px;
     }
 
+    #Portfolio .container .content .card .item .layout h3 {
+        font-size: 16px;
+    }
+
+    #Portfolio .container .content .card .item .layout a {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    #Portfolio .container .content .card .item:hover .layout a {
+        bottom: 30px;
+    }
+
     /* _________________________________________________ Blog __________________________________________________ */
 
     #Blog .container .content .card {
-        width: 33.33%;
+        max-width: 33.33%;
     }
 
     /* _________________________________________________ ContactUs __________________________________________ */
