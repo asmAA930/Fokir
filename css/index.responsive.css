@@ -116,7 +116,7 @@
     }
 
     #About .container .part2 .info div {
-        flex-basis: 100%;
+        width: 100%;
         flex-wrap: wrap;
     }
 
