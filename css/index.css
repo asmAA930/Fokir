@@ -382,8 +382,9 @@ header a.shape::after {
     margin-top: 20px;
 
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    flex-basis: 50%;
+    width: 50%;
     column-gap: 5px;
 }
 
