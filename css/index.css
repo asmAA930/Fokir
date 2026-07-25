@@ -398,35 +398,30 @@ header a.shape::after {
 }
 
 
-#About .container .part2 .buttons button {
-    margin-top: 25px;
+#About .container .part2 .buttons a {
+    display: inline-block;
+    height: 100%;
+    
     border: 1px solid var(--main-color);
     border-radius: 10px;
+
     padding: 15px 20px;
+    margin-top: 30px;
+
     background-color: transparent;
-    color: var(--main-color);
-    cursor: pointer;
-
-    transition-duration: 0.5s;
-}
-
-#About .container .part2 .buttons button:first-child {
-    margin-right: 10px;
-}
-
-
-#About .container .part2 .buttons button:hover {
-    background-color: var(--main-color);
-}
-
-#About .container .part2 .buttons button a {
     color: var(--main-color);
     text-decoration: none;
 
     transition-duration: 0.5s;
 }
 
-#About .container .part2 .buttons button:hover a {
+#About .container .part2 .buttons a:first-child {
+    margin-right: 10px;
+}
+
+
+#About .container .part2 .buttons a:hover {
+    background-color: var(--main-color);
     color: #fff;
 }
 
